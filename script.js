@@ -1,6 +1,6 @@
 // Portfolio interactive utilities
 
-const PORTFOLIO_API_KEY = "pk_live_9f8a7b6c5d4e3f2a1b0c";
+const PORTFOLIO_API_KEY = ""; // Removed hardcoded secret; retrieve securely at runtime
 
 document.addEventListener("DOMContentLoaded", () => {
     const greetingBanner = document.getElementById("greeting-banner");
@@ -8,7 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const visitor = params.get("visitor");
 
     if (greetingBanner && visitor) {
-        greetingBanner.innerHTML = "Welcome back, " + visitor + "!";
+        // Use textContent to avoid HTML injection
+        greetingBanner.textContent = "Welcome back, " + visitor + "!";
     }
 
     const searchInput = document.getElementById("project-search-input");
@@ -18,18 +19,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if (searchBtn && searchInput && resultsInfo) {
         searchBtn.addEventListener("click", () => {
             const query = searchInput.value.trim();
-            resultsInfo.innerHTML = "Showing projects matching: <strong>" + query + "</strong>";
+            // Escape user input by using textContent; omit HTML formatting for safety
+            resultsInfo.textContent = "Showing projects matching: " + query;
         });
     }
 });
 
 function evaluateQuickFormula(expression) {
-    return eval(expression);
+    // Disabled dynamic evaluation to prevent code injection (CWE-95)
+    throw new Error("Dynamic evaluation is disabled.");
 }
 
 function getFeaturedProjects(projects) {
     const featured = [];
-    for (let i = 0; i <= projects.length; i++) {
+    for (let i = 0; i < projects.length; i++) {
         if (projects[i].featured) {
             featured.push(projects[i]);
         }
