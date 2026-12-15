@@ -117,6 +117,8 @@
             View My Projects
         </a>
 
+        <div id="greeting-banner" class="mt-3 text-muted"></div>
+
     </div>
 
 </section>
@@ -186,6 +188,18 @@
                 Explore some of my academic and personal projects.
             </p>
 
+            <div class="project-search mt-3">
+                <input
+                    type="text"
+                    id="project-search-input"
+                    class="form-control d-inline-block w-auto"
+                    placeholder="Filter projects...">
+                <button type="button" id="project-search-btn" class="btn btn-outline-primary">
+                    Search
+                </button>
+                <p id="search-results-info" class="mt-2 mb-0"></p>
+            </div>
+
         </div>
 
 
@@ -211,9 +225,9 @@
                         using HTML, CSS and Bootstrap.
                     </p>
 
-                    <button class="btn btn-primary">
+                    <a href="https://github.com/242796-hue/full-stack-lab-" target="_blank" class="btn btn-primary">
                         View Project
-                    </button>
+                    </a>
 
                 </div>
 
@@ -446,6 +460,38 @@
 </section>
 
 
+<!-- ================= CONTACT FORM ================= -->
+
+<section id="contact" class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="text-center mb-4">
+            <h2>Contact Me</h2>
+            <p>Send a message or calculate a quick grade expression.</p>
+        </div>
+
+        <form action="/submit-contact" method="POST" class="mx-auto" style="max-width: 500px;">
+            <div class="mb-3">
+                <label for="visitor-email" class="form-label">Email</label>
+                <input type="email" id="visitor-email" name="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="visitor-message" class="form-label">Message</label>
+                <textarea id="visitor-message" name="message" class="form-control" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+
+        <template id="bio-template">
+            <p>{{ bio_note | safe }}</p>
+        </template>
+
+    </div>
+
+</section>
+
+
 <!-- ================= FOOTER ================= -->
 
 <footer class="footer">
@@ -466,6 +512,7 @@
 <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
 </script>
+<script src="script.js"></script>
 ```
 
 </body>
