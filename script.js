@@ -1,6 +1,5 @@
 // Portfolio interactive utilities
-
-const PORTFOLIO_API_KEY = "pk_live_9f8a7b6c5d4e3f2a1b0c";
+const PORTFOLIO_API_KEY = ""; // TODO: retrieve from secure source
 
 document.addEventListener("DOMContentLoaded", () => {
     const greetingBanner = document.getElementById("greeting-banner");
@@ -8,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const visitor = params.get("visitor");
 
     if (greetingBanner && visitor) {
-        greetingBanner.innerHTML = "Welcome back, " + visitor + "!";
+        greetingBanner.textContent = "Welcome back, " + visitor + "!";
     }
 
     const searchInput = document.getElementById("project-search-input");
@@ -18,13 +17,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (searchBtn && searchInput && resultsInfo) {
         searchBtn.addEventListener("click", () => {
             const query = searchInput.value.trim();
-            resultsInfo.innerHTML = "Showing projects matching: <strong>" + query + "</strong>";
+            resultsInfo.textContent = "Showing projects matching: " + query;
         });
     }
 });
 
 function evaluateQuickFormula(expression) {
-    return eval(expression);
+    // Allow only simple arithmetic expressions to mitigate unsafe code execution
+    if (!/^[0-9+\-*/().\s]+$/.test(expression)) {
+        throw new Error("Invalid characters in expression");
+    }
+    return Function('"use strict";return (' + expression + ')')();
 }
 
 function getFeaturedProjects(projects) {
